@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BKN TWEAK | Performance Optimization</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:#050914;color:white;font-family:Arial,sans-serif;
+overflow-x:hidden;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+background:radial-gradient(circle at 50% 20%,#102b55 0%,transparent 50%);
+animation:bgPulse 5s infinite alternate;
+}
+@keyframes bgPulse{
+from{opacity:.35;transform:scale(1)}
+to{opacity:1;transform:scale(1.2)}
+}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.particle{
+position:absolute;width:3px;height:3px;border-radius:50%;
+background:#168bff;box-shadow:0 0 12px #168bff;
+animation:rise linear infinite;
+}
+@keyframes rise{
+0%{transform:translateY(110vh) scale(.5);opacity:0}
+20%{opacity:1}
+80%{opacity:.8}
+100%{transform:translateY(-10vh) scale(1.5);opacity:0}
+}
+
+/* NAVBAR */
+nav{
+height:80px;display:flex;align-items:center;justify-content:space-between;
+padding:0 9%;background:#070d19eF;
+border-bottom:1px solid #167eff40;
+position:sticky;top:0;z-index:100;backdrop-filter:blur(15px);
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}
+.logo span{color:#168bff;text-shadow:0 0 20px #168bff}
+nav a{color:#b8c5d8;text-decoration:none;margin-left:25px;font-size:14px;transition:.3s}
+nav a:hover{color:#168bff;text-shadow:0 0 15px #168bff}
+
+/* HERO */
+.hero{
+min-height:680px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+padding:70px 20px;position:relative;overflow:hidden;
+}
+.hero::before{
+content:"";position:absolute;width:600px;height:600px;
+border:1px solid #168bff20;border-radius:50%;
+animation:rotate 20s linear infinite;
+}
+.hero::after{
+content:"";position:absolute;width:450px;height:450px;
+border:1px solid #168bff25;border-radius:50%;
+animation:rotate 15s linear infinite reverse;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero>*{position:relative;z-index:2}
+.tag{
+border:1px solid #168bff;color:#58b0ff;padding:11px 22px;
+border-radius:30px;font-size:12px;letter-spacing:3px;
+box-shadow:0 0 20px #168bff40;
+animation:tagEnter 1s ease both,tagPulse 2s infinite 1s;
+}
+@keyframes tagEnter{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tagPulse{50%{box-shadow:0 0 35px #168bff90}}
+h1{
+font-size:clamp(55px,9vw,100px);font-weight:1000;
+letter-spacing:-4px;margin-top:30px;
+animation:titleEnter 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes titleEnter{
+from{opacity:0;transform:translateY(100px) scale(.7);filter:blur(15px)}
+to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+h1 span{
+color:#168bff;text-shadow:0 0 20px #168bff80,0 0 50px #168bff40;
+animation:blueGlow 2s infinite alternate;
+}
+@keyframes blueGlow{
+from{text-shadow:0 0 10px #168bff}
+to{text-shadow:0 0 30px #168bff,0 0 70px #168bff}
+}
+.hero p{
+color:#a7b4c9;max-width:620px;line-height:1.9;
+margin:25px 0 35px;animation:fadeUp 1.5s .3s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+
+/* BUTTONS */
+.btn{
+display:inline-block;background:#168bff;color:white;
+text-decoration:none;padding:17px 32px;border-radius:7px;
+font-weight:bold;transition:.3s;
+box-shadow:0 0 20px #168bff50;
+animation:buttonPulse 2s infinite;
+}
+@keyframes buttonPulse{
+0%,100%{box-shadow:0 0 10px #168bff40}
+50%{box-shadow:0 0 30px #168bffb0}
+}
+.btn:hover{transform:translateY(-7px) scale(1.06);background:#0069d9}
+.secondary{background:transparent;border:1px solid #168bff;margin-left:12px}
+
+/* SECTIONS */
+section{padding:100px 9%}
+.section-title{text-align:center;font-size:40px;margin-bottom:15px}
+.subtitle{text-align:center;color:#8999b1;margin-bottom:50px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{
+background:linear-gradient(145deg,#101b2e,#090f1d);
+border:1px solid #1b3455;padding:32px;border-radius:14px;
+transition:.4s;position:relative;overflow:hidden;
+}
+.card::before{
+content:"";position:absolute;top:0;left:-120%;width:100%;height:100%;
+background:linear-gradient(90deg,transparent,#168bff15,transparent);
+transition:.7s;
+}
+.card:hover::before{left:120%}
+.card:hover{
+transform:translateY(-14px) scale(1.03);
+border-color:#168bff;
+box-shadow:0 15px 40px #168bff35;
+}
+.icon{font-size:34px;margin-bottom:20px;display:inline-block;transition:.4s}
+.card:hover .icon{transform:rotate(15deg) scale(1.3)}
+.card h3{margin-bottom:13px}
+.card p{color:#91a1b9;line-height:1.8;font-size:14px}
+
+/* PRICING */
+.pricing{
+text-align:center;max-width:450px;margin:auto;padding:45px 30px;
+border-radius:16px;background:#0c1729;position:relative;
+isolation:isolate;overflow:hidden;
+}
+.pricing::before{
+content:"";position:absolute;inset:-100%;z-index:-2;
+background:conic-gradient(transparent,#168bff,transparent,#168bff,transparent);
+animation:spin 5s linear infinite;
+}
+.pricing::after{
+content:"";position:absolute;inset:2px;border-radius:15px;
+background:#0c1729;z-index:-1;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.old{color:#77859a;text-decoration:line-through;font-size:24px;margin-top:20px}
+.price{font-size:75px;font-weight:900;margin:12px 0}
+.price span{color:#168bff;text-shadow:0 0 25px #168bff}
+.offer{color:#168bff;font-size:13px;font-weight:bold;margin-bottom:25px}
+.pricing ul{list-style:none;text-align:left;line-height:2.7;color:#c0cee0;margin-bottom:25px}
+.pricing li::before{content:"✓ ";color:#168bff;font-weight:bold}
+
+/* CONTACT */
+.contact{
+text-align:center;
+background:radial-gradient(ellipse at center,#10264a,#050914 70%);
+}
+.contact p{color:#a7b4c9;margin:25px 0}
+footer{border-top:1px solid #1b2b43;text-align:center;padding:30px;color:#687990;font-size:13px}
+
+/* SCROLL ANIMATION */
+.reveal{
+opacity:0;transform:translateY(70px);
+transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.card.reveal:nth-child(2){transition-delay:.12s}
+.card.reveal:nth-child(3){transition-delay:.24s}
+.card.reveal:nth-child(4){transition-delay:.36s}
+.card.reveal:nth-child(5){transition-delay:.48s}
+.card.reveal:nth-child(6){transition-delay:.60s}
+
+/* MOUSE GLOW */
+#mouseGlow{
+position:fixed;width:300px;height:300px;border-radius:50%;
+background:radial-gradient(circle,#168bff13,transparent 70%);
+pointer-events:none;transform:translate(-50%,-50%);
+z-index:0;
+}
+@media(max-width:600px){
+nav{padding:0 5%}nav a{margin-left:8px;font-size:12px}
+h1{letter-spacing:-2px}section{padding:70px 6%}
+.secondary{margin:12px 0 0}
+#mouseGlow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div id="mouseGlow"></div>
+
+<nav>
+<div class="logo">BKN <span>TWEAK</span></div>
+<div>
+<a href="#features">Features</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="tag">⚡ NEXT LEVEL PERFORMANCE</div>
+<h1>BOOST YOUR<br><span>PERFORMANCE.</span></h1>
+<p>Take your PC gaming experience to the next level. BKN TWEAK delivers powerful Windows optimization designed to reduce unnecessary background processes, improve system responsiveness and help you get the most out of your hardware.</p>
+<div>
+<a href="#pricing" class="btn">GET OPTIMIZED →</a>
+<a href="https://discord.gg/5deDc7XRdp" class="btn secondary">JOIN DISCORD</a>
+</div>
+</div>
+
+<section id="features">
+<h2 class="section-title reveal">WHY BKN TWEAK?</h2>
+<p class="subtitle reveal">Unlock your PC's potential.</p>
+<div class="features">
+<div class="card reveal"><div class="icon">🚀</div><h3>Performance Boost</h3><p>Optimize Windows settings and reduce unnecessary system overhead for a smoother experience.</p></div>
+<div class="card reveal"><div class="icon">🎮</div><h3>Gaming Optimization</h3><p>Gaming-focused configurations designed to improve responsiveness and help deliver more consistent gameplay.</p></div>
+<div class="card reveal"><div class="icon">⚡</div><h3>Lower Latency</h3><p>Fine-tune relevant system and network settings to help minimize avoidable delays.</p></div>
+<div class="card reveal"><div class="icon">🛠️</div><h3>System Cleanup</h3><p>Remove unnecessary startup items and background clutter to keep your PC running efficiently.</p></div>
+<div class="card reveal"><div class="icon">🔧</div><h3>Windows Tweaks</h3><p>Carefully selected Windows configurations for a cleaner and more responsive system.</p></div>
+<div class="card reveal"><div class="icon">💎</div><h3>Premium Experience</h3><p>Performance-focused optimization with attention to stability and your hardware configuration.</p></div>
+</div>
+</section>
+
+<section id="pricing">
+<h2 class="section-title reveal">SIMPLE PRICING.</h2>
+<p class="subtitle reveal">Premium optimization. Special price.</p>
+<div class="pricing reveal">
+<h3>BKN TWEAK</h3>
+<div class="old">$15</div>
+<div class="price"><span>$10</span></div>
+<div class="offer">SPECIAL OFFER · SAVE $5</div>
+<ul>
+<li>Gaming-focused optimization</li>
+<li>Windows performance tweaks</li>
+<li>System cleanup</li>
+<li>Latency-focused settings</li>
+<li>Performance and stability focus</li>
+</ul>
+<a class="btn" href="https://discord.gg/5deDc7XRdp" style="width:100%">BUY NOW →</a>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title reveal">READY TO LEVEL UP?</h2>
+<p class="reveal">Want to get started? Join our Discord server and contact us.</p>
+<div class="reveal">
+<a href="https://discord.gg/5deDc7XRdp" class="btn">JOIN OUR DISCORD</a>
+</div>
+<p class="reveal">Discord contact: <strong style="color:#168bff">@yousef4083</strong></p>
+</section>
+
+<footer>© 2026 BKN TWEAK. ALL RIGHTS RESERVED.<br><br>Built for better performance.</footer>
+
+<script>
+// CREATE BLUE FLOATING PARTICLES
+const particleBox=document.getElementById("particles");
+for(let i=0;i<45;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.animationDuration=(5+Math.random()*10)+"s";
+p.style.animationDelay=(-Math.random()*15)+"s";
+p.style.opacity=Math.random();
+particleBox.appendChild(p);
+}
+
+// MOUSE FOLLOW GLOW
+const glow=document.getElementById("mouseGlow");
+document.addEventListener("mousemove",e=>{
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
